@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Au-delà des apparences — Mon parcours culturel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#f5f0e8;
+  --paper2:#ebe3d5;
+  --ink:#26211e;
+  --muted:#71675f;
+  --wine:#7e1f27;
+  --gold:#b8893c;
+  --line:#d7cbbb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255,255,255,.8), transparent 42%),
+    linear-gradient(135deg,var(--paper),#f9f5ee 45%,var(--paper2));
+  font-family:Inter,system-ui,sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  z-index:10;
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Cormorant Garamond",serif}
+.container{width:min(1120px,calc(100% - 44px));margin:auto}
+nav{
+  position:fixed; top:18px; left:50%; transform:translateX(-50%);
+  width:min(1100px,calc(100% - 30px)); z-index:20;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 16px 12px 22px; border:1px solid rgba(126,31,39,.13);
+  background:rgba(250,247,241,.78); backdrop-filter:blur(16px);
+  border-radius:999px; box-shadow:0 12px 40px rgba(60,40,20,.08);
+}
+.logo{font-family:"Cormorant Garamond";font-size:22px;font-weight:700;letter-spacing:.02em}
+.navlinks{display:flex;gap:18px;font-size:12px;color:var(--muted)}
+.navlinks a:hover{color:var(--wine)}
+.hero{min-height:100vh;display:grid;place-items:center;position:relative;padding:120px 0 70px}
+.threads{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.8}
+.thread{position:absolute;width:2px;border-radius:999px;transform-origin:top}
+.t1{height:105%;left:6%;top:-5%;background:var(--wine);transform:rotate(13deg)}
+.t2{height:115%;right:8%;top:-6%;background:var(--gold);transform:rotate(-11deg)}
+.t3{height:110%;left:10%;top:2%;background:#9b8a78;transform:rotate(-19deg)}
+.t4{height:110%;right:5%;top:-2%;background:#8b5a45;transform:rotate(18deg)}
+.hero-card{text-align:center;max-width:850px;position:relative}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--wine);font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(64px,10vw,132px);line-height:.82;margin:28px 0 26px;font-weight:600}
+.hero h1 span{display:block;color:var(--wine)}
+.hero p{max-width:650px;margin:0 auto;font-size:17px;line-height:1.8;color:var(--muted)}
+.scroll{display:inline-flex;margin-top:50px;border:1px solid var(--line);padding:12px 20px;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.section{padding:110px 0;position:relative}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+.section-title h2{font-size:58px;line-height:.9;margin:0}
+.section-title p{max-width:440px;color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{
+  min-height:360px;padding:26px;border:1px solid var(--line);border-radius:20px;
+  background:rgba(255,255,255,.34);display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;transition:.35s;
+}
+.card:hover{transform:translateY(-8px);background:rgba(255,255,255,.62);box-shadow:0 22px 55px rgba(70,40,20,.1)}
+.card .num{font-family:"Cormorant Garamond";font-size:62px;color:rgba(126,31,39,.18);position:absolute;right:18px;top:5px}
+.card .icon{font-size:34px;margin-top:18px}
+.card h3{font-size:32px;margin:22px 0 10px}
+.card p{color:var(--muted);font-size:13px;line-height:1.65}
+.card .open{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--wine);margin-top:20px}
+.modal{
+  position:fixed;inset:0;background:rgba(31,24,20,.58);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:min(900px,100%);max-height:90vh;overflow:auto;background:var(--paper);
+  border-radius:24px;border:1px solid rgba(255,255,255,.35);box-shadow:0 30px 100px rgba(0,0,0,.3);
+  position:relative;
+}
+.close{position:absolute;right:18px;top:16px;border:0;background:transparent;font-size:26px;cursor:pointer;color:var(--muted)}
+.modal-inner{padding:48px}
+.modal-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--wine)}
+.modal h2{font-size:54px;line-height:.95;margin:10px 0 18px}
+.modal-intro{color:var(--muted);line-height:1.8;max-width:700px}
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:35px}
+.pane{padding:22px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.35)}
+.pane h3{font-size:27px;margin:0 0 10px;color:var(--wine)}
+.pane p{font-size:13px;line-height:1.75;margin:0;color:#4f4842}
+.photo-slot{
+  margin-top:25px;min-height:130px;border:1px dashed #bdaF9f;border-radius:15px;
+  display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:20px;
+}
+.photo-slot strong{display:block;color:var(--ink);font-size:13px;margin-bottom:5px}
+.quote{
+  padding:95px 0;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.quote blockquote{font-family:"Cormorant Garamond";font-size:clamp(38px,6vw,72px);line-height:1.05;margin:0 auto;max-width:900px}
+.quote cite{display:block;margin-top:24px;font-style:normal;color:var(--muted);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.timeline{position:relative;margin-top:45px}
+.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.step{width:50%;padding:0 45px 55px;position:relative}
+.step:nth-child(even){margin-left:50%}
+.dot{position:absolute;width:13px;height:13px;border:3px solid var(--paper);background:var(--wine);border-radius:50%;top:4px;right:-7px;box-shadow:0 0 0 1px var(--wine)}
+.step:nth-child(even) .dot{left:-7px;right:auto}
+.step small{color:var(--wine);letter-spacing:.15em;text-transform:uppercase;font-size:10px}
+.step h3{font-size:34px;margin:8px 0}
+.step p{font-size:14px;line-height:1.8;color:var(--muted);margin:0}
+footer{padding:60px 0 90px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:850px){
+  .cards{grid-template-columns:1fr 1fr}
+  .triad{grid-template-columns:1fr}
+  .section-title{display:block}
+  .section-title h2{margin-bottom:20px}
+}
+@media(max-width:560px){
+  .navlinks{display:none}
+  .cards{grid-template-columns:1fr}
+  .hero h1{font-size:65px}
+  .modal-inner{padding:34px 22px}
+  .timeline:before{left:5px}
+  .step,.step:nth-child(even){width:100%;margin-left:0;padding-left:30px;padding-right:0}
+  .dot,.step:nth-child(even) .dot{left:-1px;right:auto}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Mon parcours culturel</div>
+  <div class="navlinks">
+    <a href="#experiences">Expériences</a>
+    <a href="#filrouge">Fil rouge</a>
+    <a href="#objet">Objet créatif</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="threads"><i class="thread t1"></i><i class="thread t2"></i><i class="thread t3"></i><i class="thread t4"></i></div>
+  <div class="hero-card">
+    <div class="eyebrow">Quatre expériences · un même cheminement</div>
+    <h1>Au-delà<br><span>des apparences</span></h1>
+    <p>
+      Un parcours entre littérature, engagement citoyen, histoire et cinéma.
+      Quatre expériences différentes qui m’ont appris à regarder plus loin que ma première impression.
+    </p>
+    <a class="scroll" href="#experiences">Découvrir mon parcours ↓</a>
+  </div>
+</header>
+
+<main>
+<section class="section" id="experiences">
+  <div class="container">
+    <div class="section-title">
+      <h2>Mes quatre<br>expériences</h2>
+      <p>Chaque étape possède sa propre histoire. Clique sur une carte pour découvrir ce que j’ai observé, ressenti et interprété.</p>
+    </div>
+    <div class="cards">
+      <article class="card" onclick="openModal('book')">
+        <span class="num">01</span><div><div class="icon">◐</div><h3>Derrière les portes</h3><p>B.A. Paris · Thriller psychologique</p></div>
+        <div class="open">Ouvrir l’expérience →</div>
+      </article>
+      <article class="card" onclick="openModal('volunteer')">
+        <span class="num">02</span><div><div class="icon">✦</div><h3>Retraite citoyenne</h3><p>Bénévolat · Aide alimentaire</p></div>
+        <div class="open">Ouvrir l’expérience →</div>
+      </article>
+      <article class="card" onclick="openModal('egypt')">
+        <span class="num">03</span><div><div class="icon">△</div><h3>L’Égypte</h3><p>Exposition immersive · Bruxelles</p></div>
+        <div class="open">Ouvrir l’expérience →</div>
+      </article>
+      <article class="card" onclick="openModal('matrix')">
+        <span class="num">04</span><div><div class="icon">⌁</div><h3>Matrix</h3><p>Film · Science-fiction</p></div>
+        <div class="open">Ouvrir l’expérience →</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="filrouge">
+  <div class="container">
+    <blockquote>« Ce que l’on voit n’est pas toujours ce qui est. »</blockquote>
+    <cite>Mon fil rouge</cite>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Un même<br>cheminement</h2>
+      <p>Mes quatre expériences se répondent parce qu’elles m’ont toutes amené à dépasser une apparence, une idée de départ ou une réalité que je ne voyais pas encore.</p>
+    </div>
+    <div class="timeline">
+      <div class="step"><div class="dot"></div><small>01 · Le livre</small><h3>Une apparence parfaite</h3><p>Un couple peut sembler heureux aux yeux des autres tout en cachant une réalité totalement différente derrière les portes.</p></div>
+      <div class="step"><div class="dot"></div><small>02 · Le bénévolat</small><h3>Un travail invisible</h3><p>Derrière un simple repas destiné à une personne sans-abri se trouvent une organisation, des bénévoles, des stocks et des dizaines de kilos de travail.</p></div>
+      <div class="step"><div class="dot"></div><small>03 · L’Égypte</small><h3>Dépasser les clichés</h3><p>Je pensais surtout découvrir le parcours de Toutankhamon. L’exposition m’a finalement fait découvrir sa mort, son tombeau et une histoire bien plus vaste.</p></div>
+      <div class="step"><div class="dot"></div><small>04 · Matrix</small><h3>Remettre la réalité en question</h3><p>Neo découvre que le monde qu’il croyait réel est une simulation. Le film pousse à se demander si nos perceptions sont toujours fiables.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="objet">
+  <div class="container">
+    <div class="section-title">
+      <h2>Mon objet<br>créatif</h2>
+      <p>J’ai choisi de transformer mon parcours en un objet numérique : un carnet de voyage culturel interactif.</p>
+    </div>
+    <div class="card" style="min-height:250px;max-width:760px;margin:auto">
+      <span class="num">∞</span>
+      <div><div class="icon">✧</div><h3>Un carnet qui se découvre</h3>
+      <p>Chaque expérience devient une porte d’entrée vers mes observations, mes émotions et mes interprétations. Les fils qui traversent le site représentent les liens entre les différentes étapes de mon parcours.</p></div>
+      <div class="open">Observer · Ressentir · Interpréter</div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="container">
+    <blockquote>Regarder autrement.<br>Questionner davantage.<br>Comprendre au-delà.</blockquote>
+    <cite>Ce que je retiens de mon parcours</cite>
+  </div>
+</section>
+</main>
+
+<footer>
+  Mon parcours culturel · 2026<br>
+  <span>Un voyage entre ce que l’on voit et ce que l’on découvre.</span>
+</footer>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <div class="modal-inner" id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const data = {
+book:{
+kicker:"01 · Livre",
+title:"Derrière les portes",
+intro:"B.A. Paris · Thriller psychologique. Je ne suis pas particulièrement quelqu’un qui aime lire, mais cette lecture m’a surpris par l’envie qu’elle m’a donnée de continuer jusqu’à connaître le destin de Grace.",
+obs:"Un couple qui semble parfait aux yeux des autres, alors que la réalité derrière les portes de leur maison est complètement différente.",
+feel:"J’ai ressenti beaucoup de stress et de tension. J’ai aussi ressenti de la colère envers Jack à cause de sa cruauté, ainsi que de la tristesse et de la compassion pour Grace.",
+interp:"Cette lecture m’a fait réfléchir aux apparences : ce que l’on montre aux autres ne correspond pas forcément à ce que l’on vit réellement. Elle m’a aussi surpris parce qu’elle m’a donné envie de lire davantage."
+},
+volunteer:{
+kicker:"02 · Retraite citoyenne",
+title:"Aider dans l’ombre",
+intro:"Une expérience de bénévolat réalisée avec des élèves de ma classe dans une entreprise qui prépare des repas pour des personnes sans-abri.",
+obs:"L’entreprise fonctionnait de manière très rigoureuse : hygiène, préparation, tri, emballage, étiquetage et comptage. Nous avons préparé plus de 80 kg de nourriture.",
+feel:"Je me suis senti fier et utile. J’aime venir en aide aux autres parce que cela me donne le sentiment de servir concrètement à quelque chose. L’expérience m’a aussi permis de mieux connaître certaines personnes de ma classe.",
+interp:"J’ai découvert tout le travail qui se cache derrière une aide alimentaire et compris que certaines personnes travaillent énormément dans l’ombre, sans forcément recevoir de reconnaissance."
+},
+egypt:{
+kicker:"03 · Exposition",
+title:"L’Égypte immersive",
+intro:"Une exposition immersive visitée à Bruxelles, consacrée notamment à Toutankhamon et à la découverte de son tombeau.",
+obs:"L’exposition proposait de la réalité virtuelle, des projections à 360° et des reconstitutions. J’ai notamment remarqué que beaucoup d’objets présentés étaient des répliques.",
+feel:"J’ai été surpris par le nombre de visiteurs et par certaines découvertes. Les expériences en VR et le film à 360° sur le voyage après la mort m’ont particulièrement marqué.",
+interp:"Je pensais découvrir surtout le parcours de Toutankhamon, mais l’exposition était davantage centrée sur sa mort et la découverte de son tombeau. J’ai découvert des informations étonnantes sur la Vallée des Rois, son masque en or et une dague liée à une météorite."
+},
+matrix:{
+kicker:"04 · Film",
+title:"Matrix",
+intro:"Une science-fiction que je pensais pouvoir trouver cliché, mais qui m’a finalement surpris par son idée centrale et sa manière de questionner la réalité.",
+obs:"Le monde présenté semble réel, mais il s’agit en réalité d’une simulation : la Matrice. Le film alterne constamment entre cette réalité artificielle et le véritable monde.",
+feel:"J’ai été agréablement surpris. La scène où Neo se réveille et découvre les humains encore plongés dans la Matrice est celle qui m’a le plus marqué.",
+interp:"Le film m’a fait réfléchir à notre perception de la réalité : peut-on toujours faire confiance à ce que l’on voit et à ce que l’on croit être vrai ?"
+}
+};
+
+function openModal(key){
+ const d=data[key];
+ document.getElementById('modalContent').innerHTML=`
+   <div class="modal-kicker">${d.kicker}</div>
+   <h2>${d.title}</h2>
+   <p class="modal-intro">${d.intro}</p>
+   <div class="triad">
+     <div class="pane"><h3>Observer</h3><p>${d.obs}</p></div>
+     <div class="pane"><h3>Ressentir</h3><p>${d.feel}</p></div>
+     <div class="pane"><h3>Interpréter</h3><p>${d.interp}</p></div>
+   </div>
+   <div class="photo-slot"><div><strong>📷 Ton espace photo</strong>Tu peux remplacer cette zone par une photo prise pendant l’expérience.</div></div>
+ `;
+ document.getElementById('modal').classList.add('show');
+ document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');document.body.style.overflow=''}
+function closeOutside(e){if(e.target.id==='modal')closeModal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
